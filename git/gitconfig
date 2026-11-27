@@ -1,0 +1,106 @@
+# Global git configuration, linked to ~/.gitconfig by install.sh.
+#
+# Identity and machine-specific settings (user.name, user.email, signing keys,
+# credential helpers) live in ~/.gitconfig.local, which is included at the end
+# of this file and is never committed.
+#
+# The global ignore file is linked to ~/.config/git/ignore, which is git's
+# default location for core.excludesFile, so it needs no setting here.
+
+[init]
+	defaultBranch = main
+
+[core]
+	autocrlf = input
+
+[status]
+	showUntrackedFiles = all
+
+[commit]
+	# Show the diff in the editor while writing the commit message.
+	verbose = true
+
+[fetch]
+	prune = true
+	pruneTags = true
+
+[pull]
+	rebase = true
+
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+
+[rebase]
+	autoStash = true
+	autoSquash = true
+	updateRefs = true
+
+[merge]
+	conflictStyle = zdiff3
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+	mnemonicPrefix = true
+	renames = copies
+
+[rerere]
+	enabled = true
+	autoupdate = true
+
+[branch]
+	sort = -committerdate
+
+[tag]
+	sort = version:refname
+
+[column]
+	ui = auto
+
+[help]
+	autocorrect = prompt
+
+[alias]
+	# Short forms
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch
+	ci = commit
+	cp = cherry-pick
+	df = diff
+	dc = diff --cached
+
+	# Commits
+	ca = commit --amend
+	can = commit --amend --no-edit
+    amend = commit -a --amend	
+    fixup = commit --fixup
+	undo = reset --soft HEAD~1
+	unstage = restore --staged
+
+	# History
+	lg = log --graph --abbrev-commit --pretty=format:'%C(yellow)%h%C(reset) -%C(auto)%d%C(reset) %s %C(green)(%cr) %C(blue)<%an>%C(reset)'
+	lga = !git lg --all
+	last = log -1 HEAD --stat
+
+	# Remotes
+	pf = push --force-with-lease --force-if-includes
+	sync = !git fetch --all --prune && git pull --rebase
+
+	# Branch housekeeping
+	# List local branches whose upstream branch was deleted.
+	gone = "!git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}'"
+	# Delete those branches (asks git to refuse unmerged ones).
+	prune-gone = "!git gone | xargs -r git branch -d"
+	# Print the default branch of origin (main, master, ...).
+	default-branch = "!git symbolic-ref --short refs/remotes/origin/HEAD | sed 's@^origin/@@'"
+
+	# Show all aliases.
+	aliases = config --get-regexp ^alias\\.
+
+# Keep this last so local settings override everything above.
+[include]
+	path = ~/.gitconfig.local

@@ -1,0 +1,36 @@
+# Global gitignore, linked to ~/.config/git/ignore by install.sh.
+# Only files that are personal to this machine belong here. Project-specific
+# patterns (build output, dependencies) belong in each project's .gitignore.
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-workspace
+.history/
+
+# Secrets and local environment
+.env
+.env.local
+.env.*.local
+.envrc
+
+# Logs and temp files
+*.log
+*.tmp
